@@ -1,0 +1,100 @@
+<footer class="footer">
+
+  <!-- Top wave divider -->
+  <div class="footer-wave">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#0f0f1e"/>
+    </svg>
+  </div>
+
+  <div class="footer-body">
+    <div class="footer-inner">
+
+      <!-- Brand column -->
+      <div class="footer-col brand-col">
+        <div class="footer-logo">
+          <span class="logo-icon">◈</span>
+          <span class="logo-text">Shop<em>Zone</em></span>
+        </div>
+        <p class="brand-tagline">Your one-stop shop for everything you need. Quality products, fast delivery, unbeatable prices.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn" title="Facebook">𝑓</a>
+          <a href="#" class="social-btn" title="Twitter">𝕏</a>
+          <a href="#" class="social-btn" title="Instagram">◎</a>
+          <a href="#" class="social-btn" title="YouTube">▶</a>
+        </div>
+      </div>
+
+      <!-- Shop column -->
+      <div class="footer-col">
+        <h4 class="footer-heading">Shop</h4>
+        <ul class="footer-links">
+          <li><a routerLink="/products">All Products</a></li>
+          <li><a routerLink="/products" [queryParams]="{category:'Electronics'}">Electronics</a></li>
+          <li><a routerLink="/products" [queryParams]="{category:'Fashion'}">Fashion</a></li>
+          <li><a routerLink="/products" [queryParams]="{category:'Sports'}">Sports</a></li>
+          <li><a routerLink="/products" [queryParams]="{category:'Home'}">Home</a></li>
+        </ul>
+      </div>
+
+      <!-- Account column -->
+      <div class="footer-col">
+        <h4 class="footer-heading">Account</h4>
+        <ul class="footer-links">
+          <li><a routerLink="/login">Login</a></li>
+          <li><a routerLink="/register">Register</a></li>
+          <li><a routerLink="/cart">My Cart</a></li>
+          <li><a routerLink="/orders">My Orders</a></li>
+          <li><a routerLink="/profile">Profile</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact column -->
+      <div class="footer-col">
+        <h4 class="footer-heading">Contact</h4>
+        <ul class="footer-links contact-list">
+          <li><span class="contact-icon">📍</span> Ismailia, Egypt</li>
+          <li><span class="contact-icon">📞</span> +20 100 000 0000</li>
+          <li><span class="contact-icon">✉️</span> support&#64;shopzone.com</li>
+          <li><span class="contact-icon">⏰</span> Sat–Thu: 9am – 9pm</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Newsletter strip -->
+    <div class="newsletter-strip">
+      <div class="newsletter-inner">
+        <div class="newsletter-text">
+          <h4>Stay in the loop 📬</h4>
+          <p>Get exclusive deals & new arrivals delivered to your inbox.</p>
+        </div>
+        <div class="newsletter-form">
+          <input type="email" placeholder="your@email.com" class="newsletter-input"/>
+          <button class="btn btn-primary">Subscribe</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <span>© {{ currentYear }} ShopZone. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <span class="sep">·</span>
+        <a href="#">Terms of Service</a>
+        <span class="sep">·</span>
+        <a href="#">Cookie Policy</a>
+      </div>
+      <div class="payment-icons">
+        <span title="Visa">VISA</span>
+        <span title="Mastercard">MC</span>
+        <span title="Cash on Delivery">COD</span>
+      </div>
+    </div>
+  </div>
+
+</footer>

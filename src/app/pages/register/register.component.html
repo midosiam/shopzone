@@ -1,0 +1,130 @@
+<div class="auth-page">
+
+  <!-- Left panel -->
+  <div class="auth-panel">
+    <div class="panel-content">
+      <div class="panel-logo">◈ ShopZone</div>
+      <h2>Join us today!</h2>
+      <p>Create your free account and start shopping thousands of products at the best prices.</p>
+      <div class="panel-features">
+        <div class="feature"><span>🎁</span> Welcome discount on first order</div>
+        <div class="feature"><span>🔒</span> Secure payments</div>
+        <div class="feature"><span>🌍</span> Delivery across Egypt</div>
+      </div>
+    </div>
+    <div class="panel-decoration"></div>
+  </div>
+
+  <!-- Right: Form -->
+  <div class="auth-form-wrapper">
+    <div class="auth-card">
+
+      <div class="auth-header">
+        <h1>Create Account</h1>
+        <p>Already have an account? <a routerLink="/login" class="link">Sign in</a></p>
+      </div>
+
+      <!-- Success message -->
+      <div class="alert-success" *ngIf="successMsg">
+        ✅ {{ successMsg }}
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate>
+
+        <!-- Full Name -->
+        <div class="form-group">
+          <label class="form-label" for="name">Full Name</label>
+          <input
+            id="name"
+            type="text"
+            formControlName="name"
+            class="form-control"
+            [class.is-invalid]="isInvalid('name')"
+            placeholder="Ahmed Ali"
+          />
+          <span class="form-error" *ngIf="isInvalid('name')">
+            <ng-container *ngIf="f['name'].errors?.['required']">Full name is required</ng-container>
+            <ng-container *ngIf="f['name'].errors?.['minlength']">Minimum 3 characters</ng-container>
+          </span>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            class="form-control"
+            [class.is-invalid]="isInvalid('email')"
+            placeholder="you@example.com"
+          />
+          <span class="form-error" *ngIf="isInvalid('email')">
+            <ng-container *ngIf="f['email'].errors?.['required']">Email is required</ng-container>
+            <ng-container *ngIf="f['email'].errors?.['email']">Enter a valid email</ng-container>
+          </span>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-wrapper">
+            <input
+              id="password"
+              [type]="showPwd ? 'text' : 'password'"
+              formControlName="password"
+              class="form-control"
+              [class.is-invalid]="isInvalid('password')"
+              placeholder="Min. 8 characters"
+            />
+            <button type="button" class="pwd-toggle" (click)="showPwd = !showPwd">
+              {{ showPwd ? '🙈' : '👁️' }}
+            </button>
+          </div>
+          <span class="form-error" *ngIf="isInvalid('password')">
+            <ng-container *ngIf="f['password'].errors?.['required']">Password is required</ng-container>
+            <ng-container *ngIf="f['password'].errors?.['minlength']">Minimum 8 characters</ng-container>
+          </span>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+          <label class="form-label" for="confirmPassword">Confirm Password</label>
+          <div class="input-wrapper">
+            <input
+              id="confirmPassword"
+              [type]="showConfirm ? 'text' : 'password'"
+              formControlName="confirmPassword"
+              class="form-control"
+              [class.is-invalid]="isInvalid('confirmPassword') || (registerForm.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched)"
+              placeholder="Repeat your password"
+            />
+            <button type="button" class="pwd-toggle" (click)="showConfirm = !showConfirm">
+              {{ showConfirm ? '🙈' : '👁️' }}
+            </button>
+          </div>
+          <span class="form-error"
+            *ngIf="registerForm.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched">
+            Passwords do not match
+          </span>
+        </div>
+
+        <!-- Server error -->
+        <div class="alert-error" *ngIf="serverError">
+          ⚠️ {{ serverError }}
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary btn-full btn-lg"
+          [disabled]="registerForm.invalid || loading"
+        >
+          <span *ngIf="loading" class="spinner"></span>
+          <span>{{ loading ? 'Creating account…' : 'Create Account' }}</span>
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+</div>

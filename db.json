@@ -1,0 +1,355 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Ahmed Ali",
+      "email": "ahmed@shopzone.com",
+      "password": "12345678",
+      "role": "user"
+    },
+    {
+      "id": "2",
+      "name": "Sara Mohamed",
+      "email": "sara@shopzone.com",
+      "password": "abcdefgh",
+      "role": "admin"
+    },
+    {
+      "name": "mohamed abdelnasser yassin siam",
+      "email": "midosiam.02@gmail.com",
+      "password": "12345678",
+      "role": "user",
+      "id": "kO-JDruVyHs"
+    }
+  ],
+  "products": [
+    {
+      "id": "1",
+      "name": "Wireless Headphones",
+      "price": 1500,
+      "category": "Electronics",
+      "stock": 10,
+      "rating": 4.5,
+      "image": "https://images.unsplash.com/photo-1628202926206-c63a34b1618f?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    },
+    {
+      "id": "2",
+      "name": "Smart Watch",
+      "price": 3200,
+      "category": "Electronics",
+      "stock": 5,
+      "rating": 4.2,
+      "image": "https://images.unsplash.com/photo-1617043983671-adaadcaa2460?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    },
+    {
+      "id": "3",
+      "name": "Running Shoes",
+      "price": 850,
+      "category": "Sports",
+      "stock": 20,
+      "rating": 4.7,
+      "image": "https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    },
+    {
+      "id": "4",
+      "name": "Yoga Mat",
+      "price": 320,
+      "category": "Sports",
+      "stock": 15,
+      "rating": 4,
+      "image": "https://images.unsplash.com/photo-1591291621164-2c6367723315?q=80&w=871&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    },
+    {
+      "id": "5",
+      "name": "Cotton T-Shirt",
+      "price": 180,
+      "category": "Fashion",
+      "stock": 50,
+      "rating": 3.8,
+      "image": "https://plus.unsplash.com/premium_photo-1673356302067-aac3b545a362?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    },
+    {
+      "id": "6",
+      "name": "Denim Jacket",
+      "price": 650,
+      "category": "Fashion",
+      "stock": 0,
+      "rating": 4.3,
+      "image": "https://images.unsplash.com/photo-1611312449408-fcece27cdbb7?q=80&w=369&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    },
+    {
+      "id": "7",
+      "name": "Coffee Maker",
+      "price": 1200,
+      "category": "Home",
+      "stock": 8,
+      "rating": 4.6,
+      "image": "https://images.unsplash.com/photo-1668449026838-af7d1f6b3b3e?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    },
+    {
+      "id": "8",
+      "name": "Desk Lamp",
+      "price": 280,
+      "category": "Home",
+      "stock": 25,
+      "rating": 4.1,
+      "image": "https://images.unsplash.com/photo-1579326882518-21eaa7893b02?q=80&w=613&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    }
+  ],
+  "cart": [
+    {
+      "userId": "1",
+      "productId": "2",
+      "quantity": 1,
+      "name": "Smart Watch",
+      "price": 3200,
+      "id": "2jjsbvTOXTQ"
+    },
+    {
+      "userId": "1",
+      "productId": "2",
+      "quantity": 1,
+      "name": "Smart Watch",
+      "price": 3200,
+      "id": "gK-Af9EdJyk"
+    },
+    {
+      "userId": "1",
+      "productId": "1",
+      "quantity": 1,
+      "name": "Wireless Headphones",
+      "price": 1500,
+      "id": "339rcB6RODg"
+    },
+    {
+      "userId": "1",
+      "productId": "3",
+      "quantity": 1,
+      "name": "Running Shoes",
+      "price": 850,
+      "id": "-rR28sGFMOA"
+    },
+    {
+      "userId": "0chbDjKDwu8",
+      "productId": "1",
+      "quantity": 10,
+      "name": "Wireless Headphones",
+      "price": 1500,
+      "id": "g1az317hf9I"
+    },
+    {
+      "userId": "0chbDjKDwu8",
+      "productId": "1",
+      "quantity": 1,
+      "name": "Wireless Headphones",
+      "price": 1500,
+      "id": "6rQNLf3iJ10"
+    },
+    {
+      "userId": "kO-JDruVyHs",
+      "productId": "2",
+      "quantity": 5,
+      "name": "Smart Watch",
+      "price": 3200,
+      "id": "QyKMYtLaysc"
+    }
+  ],
+  "orders": [
+    {
+      "userId": "1",
+      "total": 44170,
+      "status": "pending",
+      "date": "2026-04-20",
+      "items": [
+        {
+          "productId": "2",
+          "name": "Smart Watch",
+          "quantity": 1,
+          "price": 3200
+        },
+        {
+          "productId": "2",
+          "name": "Smart Watch",
+          "quantity": 1,
+          "price": 3200
+        },
+        {
+          "productId": "2",
+          "name": "Smart Watch",
+          "quantity": 1,
+          "price": 3200
+        },
+        {
+          "productId": "2",
+          "name": "Smart Watch",
+          "quantity": 1,
+          "price": 3200
+        },
+        {
+          "productId": "2",
+          "name": "Smart Watch",
+          "quantity": 1,
+          "price": 3200
+        },
+        {
+          "productId": "2",
+          "name": "Smart Watch",
+          "quantity": 1,
+          "price": 3200
+        },
+        {
+          "productId": "2",
+          "name": "Smart Watch",
+          "quantity": 1,
+          "price": 3200
+        },
+        {
+          "productId": "2",
+          "name": "Smart Watch",
+          "quantity": 1,
+          "price": 3200
+        },
+        {
+          "productId": "2",
+          "name": "Smart Watch",
+          "quantity": 1,
+          "price": 3200
+        },
+        {
+          "productId": "2",
+          "name": "Smart Watch",
+          "quantity": 1,
+          "price": 3200
+        },
+        {
+          "productId": "1",
+          "name": "Wireless Headphones",
+          "quantity": 1,
+          "price": 1500
+        },
+        {
+          "productId": "3",
+          "name": "Running Shoes",
+          "quantity": 1,
+          "price": 850
+        },
+        {
+          "productId": "3",
+          "name": "Running Shoes",
+          "quantity": 1,
+          "price": 850
+        },
+        {
+          "productId": "3",
+          "name": "Running Shoes",
+          "quantity": 1,
+          "price": 850
+        },
+        {
+          "productId": "2",
+          "name": "Smart Watch",
+          "quantity": 1,
+          "price": 3200
+        },
+        {
+          "productId": "1",
+          "name": "Wireless Headphones",
+          "quantity": 1,
+          "price": 1500
+        },
+        {
+          "productId": "8",
+          "name": "Desk Lamp",
+          "quantity": 1,
+          "price": 280
+        },
+        {
+          "productId": "8",
+          "name": "Desk Lamp",
+          "quantity": 1,
+          "price": 280
+        },
+        {
+          "productId": "8",
+          "name": "Desk Lamp",
+          "quantity": 1,
+          "price": 280
+        },
+        {
+          "productId": "7",
+          "name": "Coffee Maker",
+          "quantity": 1,
+          "price": 1200
+        },
+        {
+          "productId": "7",
+          "name": "Coffee Maker",
+          "quantity": 1,
+          "price": 1200
+        },
+        {
+          "productId": "5",
+          "name": "Cotton T-Shirt",
+          "quantity": 1,
+          "price": 180
+        }
+      ],
+      "id": "TF9R8TsdMBU"
+    },
+    {
+      "userId": "0chbDjKDwu8",
+      "total": 16650,
+      "status": "pending",
+      "date": "2026-04-21",
+      "items": [
+        {
+          "productId": "1",
+          "name": "Wireless Headphones",
+          "quantity": 3,
+          "price": 1500
+        },
+        {
+          "productId": "2",
+          "name": "Smart Watch",
+          "quantity": 3,
+          "price": 3200
+        },
+        {
+          "productId": "3",
+          "name": "Running Shoes",
+          "quantity": 3,
+          "price": 850
+        }
+      ],
+      "id": "NPJq7t-XXPw"
+    },
+    {
+      "userId": "kO-JDruVyHs",
+      "total": 15600,
+      "status": "pending",
+      "date": "2026-04-21",
+      "items": [
+        {
+          "productId": "1",
+          "name": "Wireless Headphones",
+          "quantity": 5,
+          "price": 1500
+        },
+        {
+          "productId": "2",
+          "name": "Smart Watch",
+          "quantity": 2,
+          "price": 3200
+        },
+        {
+          "productId": "3",
+          "name": "Running Shoes",
+          "quantity": 2,
+          "price": 850
+        }
+      ],
+      "id": "Tn8hBbTlPWo"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

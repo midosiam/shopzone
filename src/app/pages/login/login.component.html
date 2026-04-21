@@ -1,0 +1,93 @@
+<div class="auth-page">
+
+  <!-- Left panel (decorative) -->
+  <div class="auth-panel">
+    <div class="panel-content">
+      <div class="panel-logo">◈ ShopZone</div>
+      <h2>Welcome back!</h2>
+      <p>Sign in to access your cart, orders, and exclusive member deals.</p>
+      <div class="panel-features">
+        <div class="feature"><span>🚀</span> Fast checkout</div>
+        <div class="feature"><span>📦</span> Track your orders</div>
+        <div class="feature"><span>💎</span> Member-only deals</div>
+      </div>
+    </div>
+    <div class="panel-decoration"></div>
+  </div>
+
+  <!-- Right: Form -->
+  <div class="auth-form-wrapper">
+    <div class="auth-card">
+
+      <div class="auth-header">
+        <h1>Sign In</h1>
+        <p>Don't have an account? <a routerLink="/register" class="link">Register free</a></p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            class="form-control"
+            [class.is-invalid]="isInvalid('email')"
+            placeholder="you@example.com"
+          />
+          <span class="form-error" *ngIf="isInvalid('email')">
+            <ng-container *ngIf="f['email'].errors?.['required']">Email is required</ng-container>
+            <ng-container *ngIf="f['email'].errors?.['email']">Enter a valid email</ng-container>
+          </span>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-wrapper">
+            <input
+              id="password"
+              [type]="showPwd ? 'text' : 'password'"
+              formControlName="password"
+              class="form-control"
+              [class.is-invalid]="isInvalid('password')"
+              placeholder="Min. 8 characters"
+            />
+            <button type="button" class="pwd-toggle" (click)="showPwd = !showPwd">
+              {{ showPwd ? '🙈' : '👁️' }}
+            </button>
+          </div>
+          <span class="form-error" *ngIf="isInvalid('password')">
+            <ng-container *ngIf="f['password'].errors?.['required']">Password is required</ng-container>
+            <ng-container *ngIf="f['password'].errors?.['minlength']">Minimum 8 characters</ng-container>
+          </span>
+        </div>
+
+        <!-- Server error -->
+        <div class="alert-error" *ngIf="serverError">
+          ⚠️ {{ serverError }}
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary btn-full btn-lg"
+          [disabled]="loginForm.invalid || loading"
+        >
+          <span *ngIf="loading" class="spinner"></span>
+          <span>{{ loading ? 'Signing in…' : 'Sign In' }}</span>
+        </button>
+
+      </form>
+
+      <!-- Demo hint -->
+      <div class="demo-hint">
+        <span>Demo:</span>
+        <code>ahmed&#64;shopzone.com</code> / <code>12345678</code>
+      </div>
+
+    </div>
+  </div>
+
+</div>

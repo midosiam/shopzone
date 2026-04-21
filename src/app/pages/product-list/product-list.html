@@ -1,0 +1,86 @@
+<div class="page-wrapper">
+
+  <div class="products-header">
+    <div>
+      <h1 class="page-title">Our Products</h1>
+      <p class="products-subtitle">{{ filteredProducts.length }} products found</p>
+    </div>
+  </div>
+
+  <div class="filters-bar">
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Search products…"
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="applyFilters()"
+      />
+      <button class="clear-btn" *ngIf="searchTerm" (click)="searchTerm=''; applyFilters()">✕</button>
+    </div>
+
+    <div class="category-tabs">
+      <button
+        *ngFor="let cat of categories"
+        class="cat-tab"
+        [class.active]="selectedCategory === cat"
+        (click)="selectCategory(cat)"
+      >{{ cat }}</button>
+    </div>
+  </div>
+
+  <!-- Loading skeletons -->
+  <div class="loading-grid" *ngIf="loading">
+    <div class="skeleton-card" *ngFor="let i of [1,2,3,4,5,6]"></div>
+  </div>
+
+  <!-- Empty -->
+  <div class="empty-state" *ngIf="!loading && filteredProducts.length === 0">
+    <div class="empty-icon">🔎</div>
+    <h3>No products found</h3>
+    <p>Try a different search term or category</p>
+    <button class="btn btn-outline" (click)="resetFilters()">Clear Filters</button>
+  </div>
+
+  <!-- Grid -->
+  <div class="products-grid" *ngIf="!loading && filteredProducts.length > 0">
+    <div class="product-card" *ngFor="let product of filteredProducts">
+
+      <a [routerLink]="['/products', product.id]" class="card-img-link">
+        <img [src]="product.image" [alt]="product.name" class="card-img" />
+        <span class="out-of-stock-overlay" *ngIf="product.stock === 0">Out of Stock</span>
+      </a>
+
+      <div class="card-body">
+        <span class="card-category">{{ product.category }}</span>
+        <a [routerLink]="['/products', product.id]" class="card-name">{{ product.name }}</a>
+
+        <div class="card-meta">
+          <div class="card-rating">
+            <span class="stars">{{ getStars(product.rating) }}</span>
+            <span class="rating-val">{{ product.rating }}</span>
+          </div>
+          <span class="card-stock" [class.low]="product.stock > 0 && product.stock <= 5">
+            {{ product.stock > 0 ? product.stock + ' left' : 'Sold out' }}
+          </span>
+        </div>
+
+        <div class="card-footer">
+          <span class="card-price">{{ product.price | currency:'EGP ':'code' }}</span>
+          <button
+            class="btn btn-primary btn-sm add-btn"
+            [disabled]="product.stock === 0"
+            (click)="addToCart(product)"
+          >
+            {{ product.stock === 0 ? 'Sold Out' : '+ Cart' }}
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="toast toast-success" *ngIf="toastMsg">✅ {{ toastMsg }}</div>

@@ -1,0 +1,61 @@
+<div class="page-wrapper">
+  <h1 class="page-title">My Orders</h1>
+
+  <!-- Loading -->
+  <div class="loading-state" *ngIf="loading">
+    <div class="skeleton-card" *ngFor="let i of [1,2,3]"></div>
+  </div>
+
+  <!-- Empty -->
+  <div class="empty-state" *ngIf="!loading && orders.length === 0">
+    <div class="empty-icon">📦</div>
+    <h3>No orders yet</h3>
+    <p>You haven't placed any orders yet</p>
+    <a routerLink="/products" class="btn btn-primary">Start Shopping</a>
+  </div>
+
+  <!-- Orders list -->
+  <div class="orders-list" *ngIf="!loading && orders.length > 0">
+    <div class="order-card" *ngFor="let order of orders">
+
+      <!-- Order header -->
+      <div class="order-header">
+        <div class="order-meta">
+          <span class="order-id">#{{ order.id }}</span>
+          <span class="order-date">📅 {{ order.date }}</span>
+        </div>
+        <div class="order-right">
+          <span class="badge" [ngClass]="'badge-' + order.status">
+            {{ order.status | titlecase }}
+          </span>
+          <span class="order-total">{{ order.total | currency:'EGP ':'code' }}</span>
+          <button class="expand-btn" (click)="toggleExpand(order.id)">
+            {{ isExpanded(order.id) ? '▲ Hide' : '▼ Details' }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Order items (expandable) -->
+      <div class="order-items" *ngIf="isExpanded(order.id)">
+        <div class="items-header">
+          <span>Product</span>
+          <span>Qty</span>
+          <span>Price</span>
+          <span>Subtotal</span>
+        </div>
+        <div class="order-item" *ngFor="let item of order.items">
+          <span class="item-name">{{ item.name }}</span>
+          <span class="item-qty">× {{ item.quantity }}</span>
+          <span class="item-price">{{ item.price | currency:'EGP ':'code' }}</span>
+          <span class="item-sub">{{ item.price * item.quantity | currency:'EGP ':'code' }}</span>
+        </div>
+        <div class="items-total">
+          <span>Order Total</span>
+          <span class="items-total-val">{{ order.total | currency:'EGP ':'code' }}</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

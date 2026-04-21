@@ -1,0 +1,80 @@
+<div class="page-wrapper">
+  <h1 class="page-title">My Profile</h1>
+
+  <div class="profile-layout" *ngIf="user">
+
+    <!-- Avatar card -->
+    <div class="avatar-card">
+      <!-- Profile Picture -->
+      <div class="avatar-img-wrapper">
+        <img *ngIf="avatarUrl" [src]="avatarUrl" class="avatar-img" alt="Profile Picture" />
+        <div class="avatar-circle" *ngIf="!avatarUrl">{{ user.name.charAt(0).toUpperCase() }}</div>
+      </div>
+
+      <h2 class="avatar-name">{{ user.name }}</h2>
+      <span class="role-badge" [class.admin]="user.role === 'admin'">
+        {{ user.role | titlecase }}
+      </span>
+
+      <!-- URL Input -->
+      <div class="avatar-input-wrapper" *ngIf="editingAvatar">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Paste image URL…"
+          [(ngModel)]="avatarInput"
+        />
+        <div class="avatar-actions">
+          <button class="btn btn-primary btn-sm" (click)="saveAvatar()">Save</button>
+          <button class="btn btn-ghost btn-sm" (click)="editingAvatar = false">Cancel</button>
+        </div>
+      </div>
+
+      <button class="btn btn-outline btn-sm" style="margin-top: 12px;" (click)="editingAvatar = true" *ngIf="!editingAvatar">
+        📷 {{ avatarUrl ? 'Change Photo' : 'Add Photo' }}
+      </button>
+
+      <button class="btn btn-danger btn-full" style="margin-top: 16px;" (click)="logout()">
+        🚪 Logout
+      </button>
+    </div>
+
+    <!-- Info card -->
+    <div class="info-card">
+      <h3 class="info-title">Account Details</h3>
+
+      <div class="info-row">
+        <span class="info-label">Full Name</span>
+        <span class="info-value">{{ user.name }}</span>
+      </div>
+
+      <div class="info-row">
+        <span class="info-label">Email Address</span>
+        <span class="info-value">{{ user.email }}</span>
+      </div>
+
+      <div class="info-row">
+        <span class="info-label">Account Role</span>
+        <span class="info-value">{{ user.role | titlecase }}</span>
+      </div>
+
+      <div class="info-row">
+        <span class="info-label">User ID</span>
+        <span class="info-value user-id">{{ userId }}</span>
+      </div>
+
+      <div class="info-row">
+        <span class="info-label">Interceptor Status</span>
+        <span class="info-value interceptor-ok">
+          ✅ Authorization: Bearer {{ userId }} is being sent with every request
+        </span>
+      </div>
+
+      <div class="profile-actions">
+        <a routerLink="/orders" class="btn btn-outline">📦 My Orders</a>
+        <a routerLink="/cart"   class="btn btn-outline">🛒 My Cart</a>
+      </div>
+    </div>
+
+  </div>
+</div>

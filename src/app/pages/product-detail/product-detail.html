@@ -1,0 +1,82 @@
+<div class="page-wrapper">
+
+  <!-- Loading -->
+  <div class="detail-skeleton" *ngIf="loading">
+    <div class="skeleton-img"></div>
+    <div class="skeleton-info">
+      <div class="skeleton-line w60"></div>
+      <div class="skeleton-line w40"></div>
+      <div class="skeleton-line w80"></div>
+      <div class="skeleton-line w50"></div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="detail-layout" *ngIf="!loading && product">
+
+    <!-- Image -->
+    <div class="detail-img-wrapper">
+      <img [src]="product.image" [alt]="product.name" class="detail-img" />
+      <span class="badge badge-out" *ngIf="product.stock === 0">Out of Stock</span>
+    </div>
+
+    <!-- Info -->
+    <div class="detail-info">
+
+      <a routerLink="/products" class="back-link">← Back to Products</a>
+
+      <span class="detail-category">{{ product.category }}</span>
+      <h1 class="detail-name">{{ product.name }}</h1>
+
+      <div class="detail-rating">
+        <span class="stars">{{ getStars(product.rating) }}</span>
+        <span class="rating-text">{{ product.rating }} out of 5</span>
+      </div>
+
+      <div class="detail-price">{{ product.price | currency:'EGP ':'code' }}</div>
+
+      <div class="detail-stock" [class.out]="product.stock === 0">
+        <span *ngIf="product.stock > 0">✅ In Stock — {{ product.stock }} units available</span>
+        <span *ngIf="product.stock === 0">❌ Out of Stock</span>
+      </div>
+
+      <!-- Quantity -->
+      <div class="qty-section" *ngIf="product.stock > 0">
+        <label class="qty-label">Quantity</label>
+        <div class="qty-control">
+          <button class="qty-btn" (click)="decreaseQty()" [disabled]="quantity <= 1">−</button>
+          <input
+            type="number"
+            class="qty-input"
+            [(ngModel)]="quantity"
+            [min]="1"
+            [max]="product.stock"
+          />
+          <button class="qty-btn" (click)="increaseQty()" [disabled]="quantity >= product.stock">+</button>
+        </div>
+        <span class="qty-hint" *ngIf="quantity >= product.stock">Max stock reached</span>
+      </div>
+
+      <!-- Actions -->
+      <div class="detail-actions">
+        <button
+          class="btn btn-primary btn-lg"
+          [disabled]="product.stock === 0"
+          (click)="addToCart()"
+        >
+          🛒 {{ product.stock === 0 ? 'Out of Stock' : 'Add to Cart' }}
+        </button>
+        <button class="btn btn-outline btn-lg" routerLink="/products">
+          Continue Shopping
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- Toast -->
+<div class="toast" [class.toast-success]="toastType==='success'" [class.toast-error]="toastType==='error'" *ngIf="toastMsg">
+  {{ toastType === 'success' ? '✅' : '❌' }} {{ toastMsg }}
+</div>

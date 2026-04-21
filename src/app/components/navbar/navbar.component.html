@@ -1,0 +1,54 @@
+<nav class="navbar">
+  <div class="nav-inner">
+
+    <!-- Logo -->
+    <a routerLink="/products" class="nav-logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">Shop<em>Zone</em></span>
+    </a>
+
+    <!-- Links -->
+    <div class="nav-links" [class.open]="menuOpen">
+
+      <ng-container *ngIf="isLoggedIn; else guestLinks">
+        <a routerLink="/products"  routerLinkActive="active" class="nav-link">Products</a>
+        <a routerLink="/orders"    routerLinkActive="active" class="nav-link">Orders</a>
+
+        <!-- Cart with badge -->
+        <a routerLink="/cart" routerLinkActive="active" class="nav-link nav-cart">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-label">Cart</span>
+          <span class="cart-badge" *ngIf="(cartCount$ | async) as count">{{ count }}</span>
+        </a>
+
+        <!-- Profile dropdown -->
+       <div class="nav-user" (click)="toggleDropdown()">
+  <img *ngIf="avatarUrl" [src]="avatarUrl" class="user-avatar-img" alt="avatar" />
+  <span class="user-avatar" *ngIf="!avatarUrl">{{ userInitial }}</span>
+  <span class="user-name">{{ userName }}</span>
+  <span class="chevron">▾</span>
+  <div class="dropdown" *ngIf="dropdownOpen">
+    <a routerLink="/profile" class="dropdown-item" (click)="closeDropdown()">
+      👤 Profile
+    </a>
+    <div class="dropdown-divider"></div>
+    <button class="dropdown-item danger" (click)="logout()">
+      🚪 Logout
+    </button>
+  </div>
+</div>
+      </ng-container>
+
+      <ng-template #guestLinks>
+        <a routerLink="/login"    routerLinkActive="active" class="nav-link">Login</a>
+        <a routerLink="/register" class="btn btn-primary btn-sm">Register</a>
+      </ng-template>
+    </div>
+
+    <!-- Hamburger -->
+    <button class="hamburger" (click)="toggleMenu()" [class.active]="menuOpen">
+      <span></span><span></span><span></span>
+    </button>
+
+  </div>
+</nav>

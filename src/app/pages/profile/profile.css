@@ -1,0 +1,24 @@
+.avatar-img-wrapper {
+  margin: 0 auto 16px;
+  width: 88px;
+  height: 88px;
+}
+.avatar-img {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 4px 16px rgba(233,69,96,0.3);
+  border: 3px solid var(--accent);
+}
+.avatar-input-wrapper {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.avatar-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
